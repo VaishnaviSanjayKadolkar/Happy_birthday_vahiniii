@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Vahini ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+text-align:center;
+transition:0.5s;
+}
+
+.dark{
+background:#121212;
+color:white;
+}
+
+section{
+padding:70px 20px;
+}
+
+h1{
+font-size:55px;
+margin-top:40px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:25px;
+cursor:pointer;
+margin:10px;
+}
+
+/* FLIP CARDS */
+
+.flip-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+}
+
+.flip-card{
+width:220px;
+height:220px;
+perspective:1000px;
+cursor:pointer;
+}
+
+.flip-card-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:transform 0.8s;
+transform-style:preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner{
+transform:rotateY(180deg);
+}
+
+.flip-card-front,.flip-card-back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+}
+
+.flip-card-front img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:15px;
+}
+
+.flip-card-back{
+background:white;
+transform:rotateY(180deg);
+font-size:16px;
+}
+
+.dark .flip-card-back{
+background:#333;
+color:white;
+}
+
+/* TIMELINE */
+
+.timeline{
+max-width:800px;
+margin:auto;
+text-align:left;
+}
+
+.event{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:12px;
+}
+
+.dark .event{
+background:#2c2c54;
+}
+
+/* CAKE */
+
+.cake{
+font-size:120px;
+cursor:pointer;
+transition:transform 0.3s;
+}
+
+.cake:hover{
+transform:scale(1.1);
+}
+
+/* SECRET MESSAGE */
+
+#secret{
+display:none;
+background:white;
+padding:40px;
+margin:30px;
+border-radius:15px;
+}
+
+.dark #secret{
+background:#2c2c54;
+}
+
+/* POPUP */
+
+#popup,#letterPopup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+max-width:400px;
+}
+
+.dark #popup,.dark #letterPopup{
+background:#333;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireCanvas"></canvas>
+<canvas id="heartCanvas"></canvas>
+
+<button onclick="toggleTheme()">🌙 Day / Night</button>
+<button onclick="playMusic()">🎶 Play Music</button>
+<button onclick="pauseMusic()">⏸ Pause Music</button>
+
+<h1>Happy Birthday Vahini 🎂</h1>
+
+<p>Today we celebrate an incredible woman who makes every role beautiful.</p>
+
+<audio id="birthdayMusic">
+<source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+
+<h2>Reasons Why We Love You 💖</h2>
+
+<div class="flip-container">
+
+<div class="flip-card" onclick="flipCard(this)">
+<div class="flip-card-inner">
+<div class="flip-card-front">
+<img src="photos/reason1.jpg">
+</div>
+<div class="flip-card-back">
+Your kindness makes everyone feel loved ❤️
+</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flipCard(this)">
+<div class="flip-card-inner">
+<div class="flip-card-front">
+<img src="photos/reason2.jpg">
+</div>
+<div class="flip-card-back">
+You support everyone without expecting anything 🤗
+</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flipCard(this)">
+<div class="flip-card-inner">
+<div class="flip-card-front">
+<img src="photos/reason3.jpg">
+</div>
+<div class="flip-card-back">
+You balance work and family beautifully 💼
+</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flipCard(this)">
+<div class="flip-card-inner">
+<div class="flip-card-front">
+<img src="photos/reason4.jpg">
+</div>
+<div class="flip-card-back">
+You are the coolest bhabhi ever 😄
+</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flipCard(this)">
+<div class="flip-card-inner">
+<div class="flip-card-front">
+<img src="photos/reason5.jpg">
+</div>
+<div class="flip-card-back">
+Your strength inspires everyone 💪
+</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flipCard(this)">
+<div class="flip-card-inner">
+<div class="flip-card-front">
+<img src="photos/reason6.jpg">
+</div>
+<div class="flip-card-back">
+You are an incredible mother 👶
+</div>
+</div>
+</div>
+
+
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Your Beautiful Journey 📜</h2>
+
+<div class="timeline">
+
+<div class="event">
+<h3>A Loving Daughter 👨‍👩‍👧</h3>
+<p>Bringing pride and happiness to your parents.</p>
+</div>
+
+<div class="event">
+<h3>A Wonderful Wife ❤️</h3>
+<p>Building a loving and strong home.</p>
+</div>
+
+<div class="event">
+<h3>A Responsible Daughter-in-law 🤝</h3>
+<p>Always supporting and protecting family.</p>
+</div>
+
+<div class="event">
+<h3>The Coolest Bhabhi 😄</h3>
+<p>More like a friend who fills the house with fun.</p>
+</div>
+
+<div class="event">
+<h3>An Incredible Mother 👶</h3>
+<p>Raising your child with endless love and discipline.</p>
+</div>
+
+<div class="event">
+<h3>A Strong Independent Woman 💼</h3>
+<p>Balancing career and family with confidence.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+
+
+<h2>Make a Birthday Wish 🎂</h2>
+<p>Click the candle to blow it!</p>
+
+<div class="cake" onclick="blowCandle()">🎂</div>
+
+</section>
+
+<section>
+
+<h2>Unlock Your Birthday Message 🔐</h2>
+
+<p>Mammala kon pasand ahe?</p>
+
+<input id="answer" placeholder="Enter answer">
+<button onclick="checkAnswer()">Unlock</button>
+
+</section>
+
+<div id="secret">
+
+<h2>Happiest Birtday! 💖</h2>
+
+<p>
+Dear Vahini,
+
+You are one of the strongest and most inspiring women we know.
+
+You beautifully balance every role —
+as a daughter, sister, wife, daughter-in-law, bhabhi and mother.
+
+In every role you give love, strength and happiness.
+
+Our family is lucky to have you.
+
+Happy Birthday to the most amazing Vahiniii! 🎂✨
+</p>
+
+<button onclick="showMessages()">A Small Reminder 💕</button>
+
+</div>
+
+<div id="popup">
+
+<h2>A Small Reminder 💕</h2>
+
+<p>Whenever you feel a little lonely or low, just come back to this page and smile for a moment.</p>
+<p>Remember why you started, how strong you are, and how many hearts you’ve touched just by being you.</p>
+<p>And most importantly, remember this — you are never alone.</p>
+<p>We all love you, believe in you, and are always cheering for you.</p>
+<p>No matter what happens, we are always right here with you. 💖</p>
+
+
+<button onclick="closePopup()">Close</button>
+
+</div>
+
+<section>
+
+<h2>💌 Open When...</h2>
+
+<button onclick="openLetter('smile')">Open when you need a smile 😊</button>
+<button onclick="openLetter('tired')">Open when you feel tired 😴</button>
+<button onclick="openLetter('motivation')">Open when you need motivation 💪</button>
+
+</section>
+
+<div id="letterPopup">
+<h2 id="letterTitle"></h2>
+<p id="letterText"></p>
+<button onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+
+/* MUSIC */
+
+let music=document.getElementById("birthdayMusic");
+
+function playMusic(){ music.play(); }
+function pauseMusic(){ music.pause(); }
+
+/* THEME */
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+/* FLIP CARD */
+
+function flipCard(card){
+card.classList.toggle("flipped");
+}
+
+/* CANVAS SETUP */
+
+const fireCanvas=document.getElementById("fireCanvas");
+const fireCtx=fireCanvas.getContext("2d");
+
+const heartCanvas=document.getElementById("heartCanvas");
+const heartCtx=heartCanvas.getContext("2d");
+
+fireCanvas.width=window.innerWidth;
+fireCanvas.height=window.innerHeight;
+
+heartCanvas.width=window.innerWidth;
+heartCanvas.height=window.innerHeight;
+
+let fireworks=[];
+let hearts=[];
+
+/* CAKE CLICK */
+
+function blowCandle(){
+
+startFireworks();
+startHearts();
+
+music.play();
+
+setTimeout(()=>{
+music.pause();
+music.currentTime=0;
+},10000);
+
+alert("🎉Happy Birthday Vahini! May your life always be filled with love and happiness! God bless you with everything your ❤️ desires!");
+
+}
+
+/* FIREWORKS */
+
+function startFireworks(){
+
+for(let i=0;i<80;i++){
+
+fireworks.push({
+x:window.innerWidth/2,
+y:window.innerHeight/2,
+vx:(Math.random()-0.5)*10,
+vy:(Math.random()-0.5)*10,
+life:100
+});
+
+}
+
+}
+
+/* HEART EXPLOSION */
+
+function startHearts(){
+
+for(let i=0;i<60;i++){
+
+hearts.push({
+x:window.innerWidth/2,
+y:window.innerHeight/2,
+vx:(Math.random()-0.5)*8,
+vy:(Math.random()-0.5)*8,
+size:Math.random()*20+10,
+life:300
+});
+
+}
+
+setTimeout(()=>{
+hearts=[];
+heartCtx.clearRect(0,0,heartCanvas.width,heartCanvas.height);
+},15000);
+
+}
+
+/* ANIMATION LOOP */
+
+function animate(){
+
+fireCtx.clearRect(0,0,fireCanvas.width,fireCanvas.height);
+heartCtx.clearRect(0,0,heartCanvas.width,heartCanvas.height);
+
+fireworks.forEach((f,i)=>{
+
+f.x+=f.vx;
+f.y+=f.vy;
+f.life--;
+
+fireCtx.beginPath();
+fireCtx.arc(f.x,f.y,3,0,Math.PI*2);
+fireCtx.fillStyle="orange";
+fireCtx.fill();
+
+if(f.life<=0) fireworks.splice(i,1);
+
+});
+
+hearts.forEach((h,i)=>{
+
+h.x+=h.vx;
+h.y+=h.vy;
+h.life--;
+
+heartCtx.font=h.size+"px Arial";
+heartCtx.fillText("❤️",h.x,h.y);
+
+if(h.life<=0) hearts.splice(i,1);
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+/* PUZZLE */
+
+function checkAnswer(){
+
+let ans=document.getElementById("answer").value.toLowerCase();
+
+if(ans=="harshu" || ans=="harsh"){
+
+document.getElementById("secret").style.display="block";
+
+startFireworks();
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+else{
+alert("Try again 😊");
+}
+
+}
+
+/* POPUP */
+
+function showMessages(){
+document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+/* LETTERS */
+
+function openLetter(type){
+
+let title="";
+let text="";
+
+if(type==="smile"){
+title="A Little Smile For You 😊";
+text="Whenever life feels heavy, remember your smile brightens every room. You bring happiness to everyone around you. And ha.... Rohit Da might annoys you sometime but he loves you deep down so forgive him, Woh bhi kya yad rakhega!😅 Agar apko jindgime khush rahayach asel tr samorchyach shantpne aikun ghyayach आणि mhanaych येड आहे हे...... येड आहे हे....येड आहे हे...😂 Now smiiileee pleaseee 😃";
+}
+
+if(type==="tired"){
+title="When You Feel Tired 😴";
+text="You do so much for everyone. It's okay to pause and rest. You deserve peace, care, and moments just for yourself. थोड़ा आराम कर लीजिए… आप सुपरवुमन हैं, लेकिन बैटरी तो आपकी भी चार्ज होनी चाहिए!😂";
+}
+
+if(type==="motivation"){
+title="A Little Motivation 💪";
+text="You are stronger than you think. Every challenge you face shows how brave and capable you truly are. Yessss You can!";
+}
+
+document.getElementById("letterTitle").innerText=title;
+document.getElementById("letterText").innerText=text;
+
+document.getElementById("letterPopup").style.display="block";
+
+}
+
+function closeLetter(){
+document.getElementById("letterPopup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
+```
